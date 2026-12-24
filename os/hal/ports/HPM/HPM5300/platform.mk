@@ -23,6 +23,7 @@ endif
 # Drivers compatible with the platform.
 include ${CHIBIOS_CONTRIB}/os/hal/ports/HPM/HPM5300/GPIOv1/driver.mk
 include ${CHIBIOS_CONTRIB}/os/hal/ports/HPM/HPM5300/TIMv1/driver.mk
+include ${CHIBIOS_CONTRIB}/os/hal/ports/HPM/HPM5300/USBv1/driver.mk
 
 # Shared variables
 ALLCSRC += $(PLATFORMSRC_CONTRIB)
