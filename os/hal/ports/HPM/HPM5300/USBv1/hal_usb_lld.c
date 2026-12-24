@@ -878,7 +878,14 @@ void usb_lld_connect_bus(USBDriver *usbp) {
  */
 void usb_lld_disconnect_bus(USBDriver *usbp) {
 
-  (void)usbp;
+  /*
+   * Called before usb_lld_start() by the standard ChibiOS init sequence
+   * (usbDisconnectBus() right after sduStart()); the USB0 clock is still
+   * gated at that point, so touching the registers would fault/hang.
+   */
+  if (usbp->state == USB_STOP) {
+    return;
+  }
 
   /* usb_dcd_disconnect() in hpm_usb_drv.c. */
   HPM_USB0->USBCMD &= ~HPM_USB_USBCMD_RS;

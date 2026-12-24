@@ -49,9 +49,12 @@
 #define USB_SET_ADDRESS_ACK_HANDLING        USB_SET_ADDRESS_ACK_SW
 
 /**
- * @brief   This device requires the address change after the status packet.
+ * @brief   Address change is staged before the status IN is queued.
+ * @note    USBADRA holds the new address until the status IN is ACKed, so
+ *          writing DEVICEADDR after the status stage would delay it to the
+ *          next EP0 IN.
  */
-#define USB_SET_ADDRESS_MODE                USB_LATE_SET_ADDRESS
+#define USB_SET_ADDRESS_MODE                USB_EARLY_SET_ADDRESS
 
 /*===========================================================================*/
 /* Driver pre-compile time settings.                                         */
