@@ -38,8 +38,13 @@ __vector_table:
     .word _start_trap
 
     .macro HPM_PLIC_IRQ n
+    .pushsection .text.default_isr_\n, "ax", @progbits
     .weak default_isr_\n
-    .set default_isr_\n, default_irq_handler
+    .type default_isr_\n, @function
+default_isr_\n:
+    j default_irq_handler
+    .size default_isr_\n, . - default_isr_\n
+    .popsection
     .word default_isr_\n
     .endm
 
