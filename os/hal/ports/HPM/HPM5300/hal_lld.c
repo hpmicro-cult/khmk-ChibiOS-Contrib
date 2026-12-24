@@ -321,4 +321,57 @@ void hal_lld_init(void) {
   hpm_plic_init();
 }
 
+/**
+ * @brief   Enables a peripheral clock resource in group 0.
+ *
+ * @param[in] resource  SYSCTL resource number
+ *
+ * @notapi
+ */
+void hal_lld_clock_enable_resource(uint32_t resource) {
+
+  hpm_clock_enable_group0_resource(resource);
+}
+
+/**
+ * @brief   Configures a common clock node source and divider.
+ *
+ * @param[in] node      clock node number (index into SYSCTL->CLOCK)
+ * @param[in] source    clock source selector
+ * @param[in] div       integer divider (1..256)
+ *
+ * @notapi
+ */
+void hal_lld_clock_set_node(uint32_t node, uint32_t source, uint32_t div) {
+  uint32_t clk;
+
+  if ((div < 1U) || (div > 256U) || (node >= 36U)) {
+    return;
+  }
+  clk = HPM_SYSCTL->CLOCK[node];
+  clk = (clk & ~(SYSCTL_CLOCK_MUX_MASK | SYSCTL_CLOCK_DIV_MASK)) |
+        SYSCTL_CLOCK_MUX_SET(source) |
+        SYSCTL_CLOCK_DIV_SET(div - 1U);
+  HPM_SYSCTL->CLOCK[node] = clk;
+  while ((HPM_SYSCTL->CLOCK[node] & SYSCTL_CLOCK_LOC_BUSY_MASK) != 0U) {
+  }
+}
+
+/**
+ * @brief   Selects the clock source of an ADC instance.
+ *
+ * @param[in] instance  ADC instance (0 or 1)
+ * @param[in] source    ADC clock source selector
+ *
+ * @notapi
+ */
+void hal_lld_clock_set_adc_source(uint32_t instance, uint32_t source) {
+
+  if (instance < 2U) {
+    HPM_SYSCTL->ADCCLK[instance] =
+      (HPM_SYSCTL->ADCCLK[instance] & ~SYSCTL_ADCCLK_MUX_MASK) |
+      SYSCTL_ADCCLK_MUX_SET(source);
+  }
+}
+
 /** @} */

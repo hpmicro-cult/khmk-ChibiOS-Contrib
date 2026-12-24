@@ -24,6 +24,10 @@ endif
 include ${CHIBIOS_CONTRIB}/os/hal/ports/HPM/HPM5300/GPIOv1/driver.mk
 include ${CHIBIOS_CONTRIB}/os/hal/ports/HPM/HPM5300/TIMv1/driver.mk
 include ${CHIBIOS_CONTRIB}/os/hal/ports/HPM/HPM5300/USBv1/driver.mk
+include ${CHIBIOS_CONTRIB}/os/hal/ports/HPM/HPM5300/ADCv1/driver.mk
+include ${CHIBIOS_CONTRIB}/os/hal/ports/HPM/HPM5300/GPTv1/driver.mk
+include ${CHIBIOS_CONTRIB}/os/hal/ports/HPM/HPM5300/SPIv1/driver.mk
+include ${CHIBIOS_CONTRIB}/os/hal/ports/HPM/HPM5300/I2Cv1/driver.mk
 
 # Shared variables
 ALLCSRC += $(PLATFORMSRC_CONTRIB)

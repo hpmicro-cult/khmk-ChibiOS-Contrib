@@ -114,6 +114,9 @@ static inline void hal_lld_plic_enable_irq_with_priority(uint32_t irq,
 extern "C" {
 #endif
   void hal_lld_init(void);
+  void hal_lld_clock_enable_resource(uint32_t resource);
+  void hal_lld_clock_set_node(uint32_t node, uint32_t source, uint32_t div);
+  void hal_lld_clock_set_adc_source(uint32_t instance, uint32_t source);
 #ifdef __cplusplus
 }
 #endif
